@@ -1,74 +1,66 @@
 <div align="center">
 
-```
-██████╗ ██████╗ ██╗   ██╗
-██╔══██╗██╔══██╗██║   ██║
-██████╔╝██║  ██║██║   ██║
-██╔═══╝ ██║  ██║╚██╗ ██╔╝
-██║     ██████╔╝ ╚████╔╝ 
-╚═╝     ╚═════╝   ╚═══╝  
-```
+# 🌽 AgroPDV
 
-# 🌽 `AGRO_PDV://` Terminal de Vendas da Feira
+**Terminal de Vendas para Feira da Agricultura Familiar**
 
-**Caixa de feira livre rodando direto no terminal.**
-*Registra a venda. Soma o total. Calcula o troco.*
+Registra a venda, soma o total e calcula o troco, direto no terminal.
 
-![Python](https://img.shields.io/badge/PYTHON-3.x-00fff7?style=for-the-badge&logo=python&logoColor=00fff7&labelColor=0d0221)
-![Status](https://img.shields.io/badge/STATUS-ONLINE-39ff14?style=for-the-badge&labelColor=0d0221)
-![Projeto](https://img.shields.io/badge/PROJETO-04-ff00c8?style=for-the-badge&labelColor=0d0221)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow?style=flat-square)
+![Licença](https://img.shields.io/badge/Projeto-Acadêmico-blue?style=flat-square)
 
 </div>
 
 ---
 
-## `> SOBRE`
+## Sobre
 
-Sistema em **Python** que simula o caixa de um pequeno produtor da **agricultura familiar**. Vende **macaxeira, feijão de corda, queijo coalho e rapadura** sem planilha e sem complicação.
+Sistema em **Python** que simula o caixa de um pequeno produtor da agricultura familiar. Permite vender macaxeira, feijão de corda, queijo coalho e rapadura sem planilhas e sem complicação.
 
-> 🎓 Projeto da disciplina **Introdução à Programação (IP)** · UAST/UFRPE
+> Projeto da disciplina **Introdução à Programação (IP)** · UAST/UFRPE
 
 ---
 
-## `> FUNCIONALIDADES`
+## Funcionalidades
 
-| Módulo | O que faz |
+| Módulo | Descrição |
 |:--|:--|
-| 🟦 **ABRIR CAIXA** | Carrega o catálogo de produtos com preços |
-| 🟪 **CARRINHO** | Você digita produto + quantidade, ele calcula o subtotal |
-| 🟩 **CHECKOUT** | Soma tudo, recebe o pagamento e devolve o troco |
+| **Abrir caixa** | Carrega o catálogo de produtos com seus preços |
+| **Carrinho** | Recebe produto e quantidade e calcula o subtotal |
+| **Checkout** | Soma o total, recebe o pagamento e devolve o troco |
 
 ---
 
-## `> FLUXO`
+## Fluxo
 
 ```
- [ABRIR CAIXA]
+[Abrir caixa]
       │
       ▼
- ┌─► produto? ──► "Finalizar" ──► [CHECKOUT] ──► total ──► pago ──► TROCO
+ ┌─► Produto? ──► "Finalizar" ──► [Checkout] ──► Total ──► Pago ──► Troco
  │      │
  │      ▼
- │  quantidade?
+ │  Quantidade?
  │      │
- └── [+ carrinho]
+ └── [Adicionar ao carrinho]
 ```
 
 ---
 
-## `> SOB O CAPÔ`
+## Conceitos Aplicados
 
 | Conceito | Uso no projeto |
 |:--|:--|
 | `dict` | Catálogo (produto → preço) e carrinho de compras |
 | `while` | Mantém o caixa aberto até digitar `Finalizar` |
-| `f-string` | Formata dinheiro: `f"R$ {valor:.2f}"` |
+| `f-string` | Formatação monetária: `f"R$ {valor:.2f}"` |
 
 ---
 
-## `> EXECUTAR`
+## Como Executar
 
-Requer [Python 3](https://www.python.org/downloads/).
+**Requisito:** [Python 3](https://www.python.org/downloads/)
 
 ```bash
 git clone <url-do-repositorio>
@@ -78,7 +70,7 @@ python main.py
 
 ---
 
-## `> DEMO`
+## Exemplo de Uso
 
 ```
 === PDV // FEIRA DA AGRICULTURA FAMILIAR ===
@@ -96,14 +88,14 @@ Troco: R$ 41.00
 
 ---
 
-## `> ERROS TRATADOS`
+## Tratamento de Erros
 
-- ⚠️ **Produto inexistente** → avisa e pede de novo
-- ⚠️ **Pagamento insuficiente** → informa quanto falta
+- **Produto inexistente:** exibe aviso e solicita novamente
+- **Pagamento insuficiente:** informa o valor que falta
 
 ---
 
-## `> PRÓXIMAS ATUALIZAÇÕES`
+## Roadmap
 
 - [ ] Remover itens do carrinho
 - [ ] Salvar histórico de vendas em arquivo
@@ -112,19 +104,13 @@ Troco: R$ 41.00
 
 ---
 
-## `> CREW`
+## Equipe
 
-| Dev |
+| Desenvolvedores |
 |:--|
 | Eduardo Moraes |
 | Antonio Salatiel |
 | Amanda Vieira |
 | Thyago Silva |
 
-**Sistemas de Informação** · IP – Introdução à Programação · **UAST – UFRPE, 2026**
-
-<div align="center">
-
-`// FIM DA TRANSMISSÃO //`
-
-</div>
+**Bacharelado em Sistemas de Informação** · UAST – UFRPE · 2026
