@@ -1,129 +1,130 @@
-# 🌽 Terminal de Vendas para Agricultura Familiar (PDV)
+<div align="center">
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Status](https://img.shields.io/badge/status-concluído-2e7d32)
-![Projeto](https://img.shields.io/badge/Projeto-04-c0502a)
+```
+██████╗ ██████╗ ██╗   ██╗
+██╔══██╗██╔══██╗██║   ██║
+██████╔╝██║  ██║██║   ██║
+██╔═══╝ ██║  ██║╚██╗ ██╔╝
+██║     ██████╔╝ ╚████╔╝ 
+╚═╝     ╚═════╝   ╚═══╝  
+```
 
-Sistema interativo em **Python** que simula um **caixa de feira livre**, ideal para pequenos produtores da agricultura familiar comercializarem produtos como **macaxeira, feijão de corda, queijo coalho e rapadura**, calculando totais e troco de forma simples e rápida.
+# 🌽 `AGRO_PDV://` Terminal de Vendas da Feira
 
-> Projeto desenvolvido para a disciplina de **Introdução à Programação (IP)** – UAST/UFRPE.
+**Caixa de feira livre rodando direto no terminal.**
+*Registra a venda. Soma o total. Calcula o troco.*
+
+![Python](https://img.shields.io/badge/PYTHON-3.x-00fff7?style=for-the-badge&logo=python&logoColor=00fff7&labelColor=0d0221)
+![Status](https://img.shields.io/badge/STATUS-ONLINE-39ff14?style=for-the-badge&labelColor=0d0221)
+![Projeto](https://img.shields.io/badge/PROJETO-04-ff00c8?style=for-the-badge&labelColor=0d0221)
+
+</div>
 
 ---
 
-## 📑 Sumário
+## `> SOBRE`
 
-- [Funcionalidades](#-funcionalidades)
-- [Como funciona](#-como-funciona)
-- [Estrutura de código](#-estrutura-de-código)
-- [Como executar](#️-como-executar)
-- [Exemplo de uso](#-exemplo-de-uso)
-- [Tratamento de erros](#️-tratamento-de-erros)
-- [Possíveis melhorias](#-possíveis-melhorias)
-- [Tecnologias](#️-tecnologias)
-- [Autores](#-autores)
+Sistema em **Python** que simula o caixa de um pequeno produtor da **agricultura familiar**. Vende **macaxeira, feijão de corda, queijo coalho e rapadura** sem planilha e sem complicação.
+
+> 🎓 Projeto da disciplina **Introdução à Programação (IP)** · UAST/UFRPE
 
 ---
 
-## 📋 Funcionalidades
+## `> FUNCIONALIDADES`
 
-- **Abertura de Caixa:** o sistema carrega um catálogo de produtos disponíveis com seus respectivos preços.
-- **Adição ao Carrinho:** o usuário digita o nome do produto e a quantidade; o sistema calcula o subtotal e adiciona o item ao carrinho.
-- **Checkout e Troco:** o sistema soma tudo, pede o valor pago em dinheiro e calcula o troco, alertando caso o valor seja insuficiente.
+| Módulo | O que faz |
+|:--|:--|
+| 🟦 **ABRIR CAIXA** | Carrega o catálogo de produtos com preços |
+| 🟪 **CARRINHO** | Você digita produto + quantidade, ele calcula o subtotal |
+| 🟩 **CHECKOUT** | Soma tudo, recebe o pagamento e devolve o troco |
 
-## 🔄 Como funciona
+---
+
+## `> FLUXO`
 
 ```
-Abrir caixa (carrega catálogo)
-        │
-        ▼
-┌─► Digitar produto ──► "Finalizar"? ──► Sim ──► Checkout
-│        │                                         │
-│        ▼ Não                                     ▼
-│   Digitar quantidade                      Somar total
-│        │                                         │
-│        ▼                                         ▼
-│   Calcular subtotal                       Pedir valor pago
-│        │                                         │
-│        ▼                                         ▼
-└── Adicionar ao carrinho                   Valor suficiente? ─► Calcular troco
-                                                   │
-                                                   ▼ Não
-                                             Alertar e pedir novamente
+ [ABRIR CAIXA]
+      │
+      ▼
+ ┌─► produto? ──► "Finalizar" ──► [CHECKOUT] ──► total ──► pago ──► TROCO
+ │      │
+ │      ▼
+ │  quantidade?
+ │      │
+ └── [+ carrinho]
 ```
 
-## 🧱 Estrutura de código
+---
 
-| Conceito | Como foi aplicado |
-|---|---|
-| **Dicionários** | Um para o catálogo (`chave: nome do produto`, `valor: preço`) e outro para o carrinho de compras. |
-| **Laços de repetição** | Um laço `while` mantém a adição de itens ativa até o usuário digitar `Finalizar`. |
-| **I/O formatado** | Valores monetários exibidos com f-strings, ex.: `f"R$ {valor:.2f}"`. |
+## `> SOB O CAPÔ`
 
-## ▶️ Como executar
+| Conceito | Uso no projeto |
+|:--|:--|
+| `dict` | Catálogo (produto → preço) e carrinho de compras |
+| `while` | Mantém o caixa aberto até digitar `Finalizar` |
+| `f-string` | Formata dinheiro: `f"R$ {valor:.2f}"` |
 
-**Pré-requisito:** [Python 3](https://www.python.org/downloads/) instalado.
+---
+
+## `> EXECUTAR`
+
+Requer [Python 3](https://www.python.org/downloads/).
 
 ```bash
-# 1. Clone o repositório
 git clone <url-do-repositorio>
-
-# 2. Entre na pasta do projeto
 cd <nome-da-pasta>
-
-# 3. Execute o programa
 python main.py
 ```
 
-> 💡 Troque `main.py` pelo nome real do seu arquivo, se for diferente.
+---
 
-## 💡 Exemplo de uso
+## `> DEMO`
 
 ```
-=== PDV - Feira da Agricultura Familiar ===
-Produtos disponíveis:
-- Macaxeira: R$ x.xx
-- Feijão de corda: R$ x.xx
-- Queijo coalho: R$ x.xx
-- Rapadura: R$ x.xx
+=== PDV // FEIRA DA AGRICULTURA FAMILIAR ===
 
 Produto (ou 'Finalizar'): Macaxeira
 Quantidade: 2
-Adicionado! Subtotal: R$ x.xx
+[+] Adicionado! Subtotal: R$ 9.00
 
 Produto (ou 'Finalizar'): Finalizar
 
-Total da compra: R$ x.xx
+Total da compra: R$ 9.00
 Valor pago: R$ 50.00
-Troco: R$ x.xx
+Troco: R$ 41.00
 ```
 
-> Substitua os valores acima pela saída real do seu programa.
+---
 
-## ⚠️ Tratamento de erros
+## `> ERROS TRATADOS`
 
-- **Produto inexistente:** o sistema avisa que o item não está no catálogo e pede novamente.
-- **Valor pago insuficiente:** o sistema alerta e informa quanto ainda falta.
+- ⚠️ **Produto inexistente** → avisa e pede de novo
+- ⚠️ **Pagamento insuficiente** → informa quanto falta
 
-## 🚀 Possíveis melhorias
+---
 
-- Remover itens do carrinho antes de finalizar.
-- Salvar o histórico de vendas em arquivo.
-- Controle de estoque dos produtos.
-- Cadastro de novos produtos pelo próprio produtor.
+## `> PRÓXIMAS ATUALIZAÇÕES`
 
-## 🛠️ Tecnologias
+- [ ] Remover itens do carrinho
+- [ ] Salvar histórico de vendas em arquivo
+- [ ] Controle de estoque
+- [ ] Cadastro de novos produtos
 
-- Python 3
+---
 
-## 👥 Autores
+## `> CREW`
 
-| Nome |
-|---|
+| Dev |
+|:--|
 | Eduardo Moraes |
 | Antonio Salatiel |
 | Amanda Vieira |
-| Thyago Silva|
+| Thyago Silva |
 
-**Curso:** Sistemas de Informação  
-**Disciplina:** IP – Introdução à Programação  
-**Instituição:** UAST – UFRPE, 2026
+**Sistemas de Informação** · IP – Introdução à Programação · **UAST – UFRPE, 2026**
+
+<div align="center">
+
+`// FIM DA TRANSMISSÃO //`
+
+</div>
